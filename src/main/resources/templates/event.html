@@ -1,0 +1,70 @@
+<!--event.html-->
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watch Events - World Cup Hub</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS Link -->
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<!-- Navigation -->
+<div th:replace="fragment/navbar :: navbar"></div>
+
+<!-- Main Content -->
+<div class="container">
+    <div class="row mb-4 align-items-center">
+        <div class="col">
+            <h1 class="display-5 fw-bold text-dark">Watch Events</h1>
+            <p class="lead text-muted">Keep track of the registered watch events.</p>
+        </div>
+        <div class="col-auto">
+            <a th:href="@{/create-event}" class="btn btn-success fw-bold px-4">+ Create Event</a>
+        </div>
+    </div>
+
+    <!--Event list-->
+    <div class="row" th:unless=${#lists.isEmpty(event)}>
+        <!--event card-->
+        <div class="col-12" th:each="watchEvent : ${event}">
+            <div class="card match-card p-3">
+                <div class="row align-items-center text-center text-md-start">
+                    <!-- Date & Time Info -->
+                    <div class="col-md-3 mb-2 mb-md-0">
+                        <div th:text=" '📅' + ${#temporals.format(watchEvent.eventTime, 'dd/MM/yyyy HH:mm')}" class="match-time fw-bold">
+                            📅 2026-06-15 18:00
+                        </div>
+                    </div>
+                    <!--Event details-->
+                    <div class="col-md-3 mb-3 mb-md-0">
+                        <h5 th:text="${watchEvent.title}" class="mb-0 fw-bold">Watch Party</h5>
+                        <div th:text="${watchEvent.venue}" class="text-muted">Toronto Sports Bar</div>
+                    </div>
+                    <!--Associated match-->
+                    <div class="col-md-4 mb-3 mb-md-0">
+                        <div class="fw-bold">Match</div>
+                        <div th:text="${watchEvent.match.homeTeam.name + ' vs ' + watchEvent.match.awayTeam.name}">
+                        </div>
+                    </div>
+                    <!-- Capacity -->
+                    <div class="col-md-2 text-md-end">
+                        <div class="fs-5 fw-bold text-success">
+                            Capacity
+                        </div>
+                        <div th:text="${watchEvent.capacity}">
+                            50
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
