@@ -6,13 +6,23 @@ import org.springframework.stereotype.Service;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.cpan228.World.Cup.Event.Hub.repository.WatchEventRepository;
+
 @Service
 @Getter
 public class WatchEventService {
 
-    private List<WatchEvent> watchEventList = new ArrayList<>();
+    private WatchEventRepository watchEventRepository;
+
+    public WatchEventService(WatchEventRepository watchEventRepository){
+        this.watchEventRepository = watchEventRepository;
+    }
+
+    public List<WatchEvent> getWatchEventList(){
+        return watchEventRepository.findAll();
+    }
 
     public void addEvent(WatchEvent watchEvent){
-        watchEventList.add(watchEvent);
+        watchEventRepository.save(watchEvent);
     }
 }

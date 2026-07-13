@@ -25,21 +25,25 @@
                                 <label for="title" class="form-label fw-bold">Event title</label>
                                 <input type="text" id="title" class="form-control" th:field="*{title}">
                                 <!-- label, id, th:field are based on WatchEvent.java-->
+                                <div class="text-danger" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></div>
                             </div>
 
                             <div class="mb-3">
                                 <label for="venue" class="form-label fw-bold">Venue</label>
                                 <input type="text" id="venue" class="form-control" th:field="*{venue}">
+                                <div class="text-danger" th:if="${#fields.hasErrors('venue')}" th:errors="*{venue}"></div>
                             </div>
 
                             <div class="mb-3">
                                 <label for="eventTime" class="form-label fw-bold">Event Date & Time</label>
                                 <input type="datetime-local" id="eventTime" class="form-control" th:field="*{eventTime}">
+                                <div class="text-danger" th:if="${#fields.hasErrors('eventTime')}" th:errors="*{eventTime}"></div>
                             </div>
 
                             <div class="mb-3">
                                 <label for="capacity" class="form-label fw-bold">Capacity</label>
                                 <input type="number" id="capacity" class="form-control" th:field="*{capacity}">
+                                <div class="text-danger" th:if="${#fields.hasErrors('capacity')}" th:errors="*{capacity}"></div>
                             </div>
 
                             <div class="mb-4">
